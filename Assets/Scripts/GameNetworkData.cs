@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using Unity.Netcode;
 using Unity.Services.Matchmaker.Models;
 using UnityEngine;
@@ -26,7 +27,7 @@ public class GameNetworkData : NetworkBehaviour
 
     public static GameNetworkData Singleton => singleton; // Singleton instance of the NetworkEventsManager ocn un get
 
-
+    public TMP_Text joinCodeValue;
     public void Awake()
     {
         if (singleton == null)
