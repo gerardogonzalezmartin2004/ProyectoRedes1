@@ -15,6 +15,7 @@ public class RelayManager : MonoBehaviour
 
     private async void Start()
     {
+        
         GameNetworkData.Singleton.joinCodeValue.text = "- -";
         NetworkManager.Singleton.OnClientStopped += ResetJoinCode;
         await UnityServices.InitializeAsync();
@@ -64,7 +65,7 @@ public class RelayManager : MonoBehaviour
     private async Task<bool> StartClientWithRelay(string roomCode)
     {
         JoinAllocation joinAllocation = await RelayService.Instance.JoinAllocationAsync(roomCode);
-        NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(AllocationUtils.ToRelayServerData(joinAllocation, "dtls"));
+        NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(AllocationUtils.ToRelayServerData(joinAllocation, "dtls")); 
         bool hasJoined = !string.IsNullOrEmpty(roomCode) && NetworkManager.Singleton.StartClient();
         return hasJoined;
     }

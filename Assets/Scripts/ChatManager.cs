@@ -35,11 +35,10 @@ public class ChatManager : NetworkBehaviour
         userListLog.text = "";
         for (int i = 0; i < GameNetworkData.Singleton.conecctedUsers.Count; i++)
         {
-            userListLog.text += GameNetworkData.Singleton.conecctedUsers[i].networkPlayerName + "\n";
+            userListLog.text += GameNetworkData.Singleton.conecctedUsers[i].networkPlayerName+ " - " + (GameNetworkData.Singleton.conecctedUsers[i].isReady ? "Listo" : "No Listo") + "\n";
+
         }
-    }
-    
-        
+    }       
     
 
     public void DisconectFromGame()

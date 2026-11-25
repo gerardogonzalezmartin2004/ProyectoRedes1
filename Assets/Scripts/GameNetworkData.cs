@@ -11,13 +11,14 @@ using UnityEngine;
 [Serializable] // esto lo hacemos para enviar la informacion de los jugadores conectados a todos los clientes, para que cada cliente tenga la informacion de los jugadores conectados
 public class NetworkUserGameData: INetworkSerializable
 {
-   
+   public bool isReady = false;
     public string networkPlayerName;
     public ulong networkPlayerId;
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
         serializer.SerializeValue(ref networkPlayerId);
         serializer.SerializeValue(ref networkPlayerName);
+        serializer.SerializeValue(ref isReady);
     }
 }
 public class GameNetworkData : NetworkBehaviour
@@ -43,6 +44,18 @@ public class GameNetworkData : NetworkBehaviour
     public string localPlayerName;
 
     public event Action PlayerListOnChange;
+    public bool ReadyStatus (ulong networkPlayerIDToRequestReadyStatus)
+    {
+        for (int i = 0; i < conecctedUsers.Count; i++)
+        {
+            if (conecctedUsers[i].networkPlayerId == networkPlayerIDToRequestReadyStatus)
+            {
+                return conecctedUsers[i].isReady;
+            }
+        }
+       Debug.LogError("No se encontro el jugador con el ID: " + networkPlayerIDToRequestReadyStatus);
+        return false;
+    }
     public List<NetworkUserGameData> conecctedUsers = new List<NetworkUserGameData>();
     private void Start()
     {
@@ -94,11 +107,30 @@ public class GameNetworkData : NetworkBehaviour
         }
     }
     [Rpc(SendTo.Everyone)]
-    private void UpdateUserConnectedRPC(NetworkUserGameData[] userConnected )
+    private void UpdateUserConnectedRPC(NetworkUserGameData[] userConnected) //este metodo se ejecuta en todos los clientes, y lo que hace es actualizar la lista de jugadores conectados en cada cliente
     {
 
 
         conecctedUsers = userConnected.ToList();
         PlayerListOnChange?.Invoke();// el signo de interrogacion es para que si no hay nadie suscrito a ese evento no se rompa el juego, es como un if
     }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void UpdatePlayerReadyStatusRPC(ulong playerId, bool newReadyStatus) //este metodo se ejecuta en el servidor, y lo que hace es actualizar el estado de listo del jugador que lo llama, y luego llama al metodo UpdateUserConnectedRPC para que se actualice la lista de jugadores conectados en todos los clientes
+    {
+      for(int i = 0; i < conecctedUsers.Count; i++)
+        {
+            if (conecctedUsers[i].networkPlayerId == playerId)//este pfase es
+            {
+                conecctedUsers[i].isReady = newReadyStatus;
+                UpdateUserConnectedRPC(conecctedUsers.ToArray());
+            }
+        }
+       
+    }
+   
+
+   
+
+
 }
