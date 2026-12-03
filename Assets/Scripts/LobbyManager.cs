@@ -45,7 +45,7 @@ public class LobbyManager : MonoBehaviour
         }
         if (allReady)
         {
-            Play.interactable = true;
+            Play.interactable = true && NetworkManager.Singleton.IsHost;
 
         }
     }
