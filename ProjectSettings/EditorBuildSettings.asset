@@ -12,7 +12,13 @@ EditorBuildSettings:
     path: Assets/Scene/Chat.unity
     guid: 37d8a7ecdad4d0b44bd05dfb2a3a85f2
   - enabled: 1
-    path: Assets/Scene/3D.unity
+    path: Assets/Scene/3D 1.unity
     guid: 9aa8e400b1f5d5947b78421c8293a5fc
+  - enabled: 1
+    path: Assets/Scene/3D 2.unity
+    guid: 82f02b890d376d74eb6501ba318aa00b
+  - enabled: 1
+    path: Assets/Scene/3D 3.unity
+    guid: c66407c4c85622d428ea2750992da2ab
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

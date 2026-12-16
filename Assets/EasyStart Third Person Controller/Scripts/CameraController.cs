@@ -1,4 +1,5 @@
 ﻿
+using System;
 using UnityEngine;
 
 /*
@@ -31,25 +32,35 @@ public class CameraController : MonoBehaviour
 
     Transform player;
 
-    void Start()
+    public void InitCameraWithThisPlayer(Transform transform)
     {
-
-        player = GameObject.FindWithTag("Player").transform;
+        player = transform;
+       
         offsetDistanceY = transform.position.y;
 
         // Lock and hide cursor with option isn't checked
-        if ( ! clickToMoveCamera )
+        if (!clickToMoveCamera)
         {
             UnityEngine.Cursor.lockState = CursorLockMode.Locked;
             UnityEngine.Cursor.visible = false;
         }
 
+
     }
 
+    public  void InitEneableMouse()
+    {
+        UnityEngine.Cursor.lockState = CursorLockMode.None;
+        UnityEngine.Cursor.visible = true;
+    }
 
     void Update()
     {
+        if(player == null)
+        {
+            return;
 
+        }
         // Follow player - camera offset
         transform.position = player.position + new Vector3(0, offsetDistanceY, 0);
 

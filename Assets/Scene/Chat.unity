@@ -427,6 +427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyManager
   Play: {fileID: 915081856}
+  sceneToLoad: 3D 1
 --- !u!4 &202469097
 Transform:
   m_ObjectHideFlags: 0
@@ -1713,7 +1714,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00034266053, y: -0.0009101574}
+  m_AnchoredPosition: {x: 0.000978931, y: -0.0009101574}
   m_SizeDelta: {x: -20.9643, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!23 &978311667
@@ -1914,7 +1915,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0007002743}
+  m_AnchoredPosition: {x: 0, y: 0.0008804553}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!23 &994504212
@@ -2363,7 +2364,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1289871921}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999987
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2561,7 +2562,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1731763294}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.99999857
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

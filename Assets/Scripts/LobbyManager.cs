@@ -1,3 +1,4 @@
+using System.Net.NetworkInformation;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -5,8 +6,10 @@ using UnityEngine.UI;
 
 public class LobbyManager : MonoBehaviour
 {
-    public Button Play;
-   public void Out_UpdatePlayerReadyStatus()
+   [SerializeField] private Button Play;
+    [SerializeField] private string sceneToLoad = "3D";
+
+    public void Out_UpdatePlayerReadyStatus()
    {
         GameNetworkData.Singleton.UpdatePlayerReadyStatusRPC(NetworkManager.Singleton.LocalClientId, !GameNetworkData.Singleton.ReadyStatus(NetworkManager.Singleton.LocalClientId));
                 
@@ -17,7 +20,7 @@ public class LobbyManager : MonoBehaviour
         {
             if (GameNetworkData.Singleton.conecctedUsers[i].networkPlayerId == playerId)
             {
-                NetworkManager.Singleton.SceneManager.LoadScene("3D", LoadSceneMode.Single); //utlizaos esa para q se sincronize         
+                NetworkManager.Singleton.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single); //utlizaos esa para q se sincronize         
             }
         }
        
@@ -26,6 +29,9 @@ public class LobbyManager : MonoBehaviour
     public void OnEnable()
     {
         GameNetworkData.Singleton.PlayerListOnChange += CheckIfAllPlayersReady;
+        CheckIfAllPlayersReady();
+        CheckIfAllPlayersReady();
+
     }
     public void OnDisable()
     {
@@ -49,11 +55,14 @@ public class LobbyManager : MonoBehaviour
 
         }
     }
+    private void OnDestroy()
+    {
+        GameNetworkData.Singleton.PlayerListOnChange -= CheckIfAllPlayersReady;
+    }
     public void ChangedScene()
     {
        
-            NetworkManager.Singleton.SceneManager.LoadScene("3D", LoadSceneMode.Single); //utlizaos esa para q se sincronize         
-        
+            NetworkManager.Singleton.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single); //utlizaos esa para q se sincronize                
               
     }
 }

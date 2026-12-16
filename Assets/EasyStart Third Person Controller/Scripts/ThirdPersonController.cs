@@ -1,5 +1,4 @@
-﻿
-using UnityEditor.VersionControl;
+﻿using Unity.Netcode;
 using UnityEngine;
 
 /*
@@ -13,7 +12,7 @@ using UnityEngine;
 /// Make sure that the object that will receive this script (the player) 
 /// has the Player tag and the Character Controller component.
 /// </summary>
-public class ThirdPersonController : MonoBehaviour
+public class ThirdPersonController : NetworkBehaviour
 {
 
     [Tooltip("Speed ​​at which the character moves. It is not affected by gravity or jumping.")]
@@ -45,22 +44,46 @@ public class ThirdPersonController : MonoBehaviour
     Animator animator;
     CharacterController cc;
 
-
-    void Start()
+    public override void OnNetworkSpawn()
     {
+        base.OnNetworkSpawn();
         cc = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
 
         // Message informing the user that they forgot to add an animator
         if (animator == null)
             Debug.LogWarning("Hey buddy, you don't have the Animator component in your player. Without it, the animations won't work.");
+        if(IsOwner)
+        {
+           FindAnyObjectByType<CameraController>().InitCameraWithThisPlayer(this.transform);
+        }
     }
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+        if (IsOwner && IsClient)
+        {
+            FindAnyObjectByType<CameraController>().InitEneableMouse();
+        }
+    }
+    private void LateUpdate()
+    {
+        if(!IsOwner)
+        {
+            return;
+        }
+        Physics.SyncTransforms();
+    }
+
 
 
     // Update is only being used here to identify keys and trigger animations
     void Update()
     {
-
+        if (!IsOwner)
+        {
+            return;
+        }
         // Input checkers
         inputHorizontal = Input.GetAxis("Horizontal");
         inputVertical = Input.GetAxis("Vertical");
