@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scene/3D 3.unity
     guid: c66407c4c85622d428ea2750992da2ab
+  - enabled: 1
+    path: Assets/Scene/Victoria.unity
+    guid: 3d5777ab2b285c642982f05f7c95ef9f
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

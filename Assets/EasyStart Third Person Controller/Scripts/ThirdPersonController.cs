@@ -55,15 +55,19 @@ public class ThirdPersonController : NetworkBehaviour
             Debug.LogWarning("Hey buddy, you don't have the Animator component in your player. Without it, the animations won't work.");
         if(IsOwner)
         {
+           // el CharacterController nace en el origen, sin esto a veces ignora el punto de salida
+           Physics.SyncTransforms();
            FindAnyObjectByType<CameraController>().InitCameraWithThisPlayer(this.transform);
         }
     }
     public override void OnNetworkDespawn()
     {
         base.OnNetworkDespawn();
-        if (IsOwner && IsClient)
+        // al cambiar de escena la camara puede haberse destruido antes
+        CameraController cameraController = FindAnyObjectByType<CameraController>();
+        if (IsOwner && IsClient && cameraController != null)
         {
-            FindAnyObjectByType<CameraController>().InitEneableMouse();
+            cameraController.InitEneableMouse();
         }
     }
     private void LateUpdate()
@@ -91,6 +95,12 @@ public class ThirdPersonController : NetworkBehaviour
         inputSprint = Input.GetAxis("Fire3") == 1f;
         // Unfortunately GetAxis does not work with GetKeyDown, so inputs must be taken individually
         inputCrouch = Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.JoystickButton1);
+        // Con el menu de pausa abierto el avatar no responde
+        if (PauseMenu.IsPaused)
+        {
+            inputHorizontal = inputVertical = 0;
+            inputJump = inputCrouch = inputSprint = false;
+        }
 
         // Check if you pressed the crouch input key and change the player's state
         if ( inputCrouch )
@@ -135,6 +145,11 @@ public class ThirdPersonController : NetworkBehaviour
     // With the inputs and animations defined, FixedUpdate is responsible for applying movements and actions to the player
     private void FixedUpdate()
     {
+        // Solo mueve el dueno, a los demas los coloca NetworkTransform
+        if (!IsSpawned || !IsOwner || Camera.main == null)
+        {
+            return;
+        }
 
         // Sprinting velocity boost or crounching desacelerate
         float velocityAdittion = 0;

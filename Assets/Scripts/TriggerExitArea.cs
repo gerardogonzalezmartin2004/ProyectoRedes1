@@ -13,9 +13,8 @@ public class TriggerExitArea : NetworkBehaviour
             LoadNewSceneRpc(); // Call the RPC to load the new scene
         }
     }
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone
-        
-        )]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+
     private void LoadNewSceneRpc()
     {
         NetworkManager.Singleton.SceneManager.LoadScene(newSceneToLoad, UnityEngine.SceneManagement.LoadSceneMode.Single);

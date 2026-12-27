@@ -2,16 +2,6 @@
 using System;
 using UnityEngine;
 
-/*
-    This file has a commented version with details about how each line works. 
-    The commented version contains code that is easier and simpler to read. This file is minified.
-*/
-
-/// <summary>
-/// Camera movement script for third person games.
-/// This Script should not be applied to the camera! It is attached to an empty object and inside
-/// it (as a child object) should be your game's MainCamera.
-/// </summary>
 public class CameraController : MonoBehaviour
 {
 
@@ -36,7 +26,7 @@ public class CameraController : MonoBehaviour
     {
         player = transform;
        
-        offsetDistanceY = transform.position.y;
+        offsetDistanceY = this.transform.position.y;
 
         // Lock and hide cursor with option isn't checked
         if (!clickToMoveCamera)
@@ -63,6 +53,10 @@ public class CameraController : MonoBehaviour
         }
         // Follow player - camera offset
         transform.position = player.position + new Vector3(0, offsetDistanceY, 0);
+        if (PauseMenu.IsPaused)
+        {
+            return;
+        }
 
         // Set camera zoom when mouse wheel is scrolled
         if( canZoom && Input.GetAxis("Mouse ScrollWheel") != 0 )

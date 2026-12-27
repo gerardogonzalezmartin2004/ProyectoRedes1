@@ -1,68 +1,53 @@
-using System.Net.NetworkInformation;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class LobbyManager : MonoBehaviour
+public class LobbyManager : MonoBehaviour // Gestiona la sala de espera, el boton de play solo se activa si todos los jugadores estan listos y eres el host
 {
-   [SerializeField] private Button Play;
-    [SerializeField] private string sceneToLoad = "3D";
+    [SerializeField] private Button Play;
+    [SerializeField] private string sceneToLoad = "3D 1";
 
-    public void Out_UpdatePlayerReadyStatus()
-   {
-        GameNetworkData.Singleton.UpdatePlayerReadyStatusRPC(NetworkManager.Singleton.LocalClientId, !GameNetworkData.Singleton.ReadyStatus(NetworkManager.Singleton.LocalClientId));
-                
-   }
-    public void PlayerIsReadyToPlay(ulong playerId, bool isReady) 
-    {
-        for(int i = 0; i < GameNetworkData.Singleton.conecctedUsers.Count; i++)
-        {
-            if (GameNetworkData.Singleton.conecctedUsers[i].networkPlayerId == playerId)
-            {
-                NetworkManager.Singleton.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single); //utlizaos esa para q se sincronize         
-            }
-        }
-       
-
-    }
     public void OnEnable()
     {
         GameNetworkData.Singleton.PlayerListOnChange += CheckIfAllPlayersReady;
         CheckIfAllPlayersReady();
-        CheckIfAllPlayersReady();
-
     }
+
     public void OnDisable()
     {
-        GameNetworkData.Singleton.PlayerListOnChange -= CheckIfAllPlayersReady;
+        if (GameNetworkData.Singleton != null)
+        {
+
+            GameNetworkData.Singleton.PlayerListOnChange -= CheckIfAllPlayersReady;
+        }
     }
+
+    // Cambia mi estado de listo, el servidor avisa a los demas
+    public void Out_UpdatePlayerReadyStatus()
+    {
+        GameNetworkData.Singleton.UpdatePlayerReadyStatusRPC(!GameNetworkData.Singleton.ReadyStatus(NetworkManager.Singleton.LocalClientId));
+    }
+
+    private bool AllReady()// Comprueba si todos los jugadores estan listos, devuelve false si no hay jugadores
+    {
+        return GameNetworkData.Singleton.conecctedUsers.Count > 0 && GameNetworkData.Singleton.conecctedUsers.TrueForAll(user => user.isReady);
+    }
+
+    // Play solo se activa en el host y con todos listos
     private void CheckIfAllPlayersReady()
     {
-        bool allReady = true;
-        for (int i = 0; i < GameNetworkData.Singleton.conecctedUsers.Count; i++)
-        {
-            if (!GameNetworkData.Singleton.conecctedUsers[i].isReady)
-            {
-                Play.interactable = false;
-                allReady = false;
-                break;
-            }
-        }
-        if (allReady)
-        {
-            Play.interactable = true && NetworkManager.Singleton.IsHost;
+        Play.interactable = NetworkManager.Singleton.IsHost && AllReady();
+    }
 
+    public void ChangedScene()// Solo el host puede cambiar de escena y solo si todos estan listos
+    {
+        if (!NetworkManager.Singleton.IsHost || !AllReady())
+        {
+
+            return;
         }
-    }
-    private void OnDestroy()
-    {
-        GameNetworkData.Singleton.PlayerListOnChange -= CheckIfAllPlayersReady;
-    }
-    public void ChangedScene()
-    {
-       
-            NetworkManager.Singleton.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single); //utlizaos esa para q se sincronize                
-              
+        Play.interactable = false;
+        NetworkManager.Singleton.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single);
     }
 }
