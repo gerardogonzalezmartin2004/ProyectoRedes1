@@ -151,7 +151,7 @@ public class GameNetworkData : NetworkBehaviour
         NetworkUserGameData user = FindUser(rpcParams.Receive.SenderClientId);
         if (user == null)
         {
-
+            return;
         }
         user.isReady = newReadyStatus;
         UpdateUserConnectedRPC(conecctedUsers.ToArray());
