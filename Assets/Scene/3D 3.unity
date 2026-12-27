@@ -5267,7 +5267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8668388088645168864, guid: 50d54c8c6465f094093890400fce807d, type: 3}
       propertyPath: seQuedaActivado
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8668388088645168864, guid: 50d54c8c6465f094093890400fce807d, type: 3}
       propertyPath: jugadoresNecesarios
